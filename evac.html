@@ -625,6 +625,10 @@ function buildB6(def, all){
   {
     // หัวอาคารทิศใต้ : ผนังเรียบต่อขึ้นไปอีก 1 ชั้นเหนือหลังคา หลังคาแบน (ตามภาพถ่าย)
     const sd = cd, sz = z1 - sd/2 + 1.4, y = Y0 + n*fh, hh = 4.8;
+    for (let f = 1; f <= n; f++){ const yf = Y0 + (f-1)*fh;     // หัวอาคารทิศใต้ทุกชั้น แบบเดียวกับทิศเหนือ
+      if (f > 1) add(floorBox(cw, fh-.06, sd), WHITE, ccx, yf+(fh-.06)/2, sz, f, {map:TEXC});
+      else for (const sx of [-1,1]) add(box(1.2, fh, 1.2), MINT, ccx+sx*(cw/2-.6), yf+fh/2, sz+sd/2-.6, f);
+      if (f > 1) add(box(cw+.4, .3, sd+.4), MINT, ccx, yf+.15, sz, f); }
     add(floorBox(cw, hh, sd), WHITE, ccx, y+hh/2, sz, n+1, {map:TEXC});
     add(box(cw+.6, .5, sd+.6), MINT, ccx, y+hh+.25, sz, n+1);                       // ขอบหลังคาแบน
     add(box(cw+.4, .35, sd+.4), MINT, ccx, y+.17, sz, n+1);                          // คิ้วชั้น
@@ -674,9 +678,9 @@ function buildB6(def, all){
   for (let f = 2; f <= n; f++){
     const y = Y0 + (f-1)*fh;
     for (const bx of [cx]){
-      add(box(3.4, .25, 1.4), WHITE, bx, y+.12, z1+.7, f);
-      add(box(3.4, 1.0, .08), '#9aa3ab', bx, y+.75, z1+1.36, f, {metalness:.5});
-      for (const sx of [-1, 1]) add(box(.08, 1.0, 1.4), '#9aa3ab', bx+sx*1.66, y+.75, z1+.7, f);
+      add(box(3.4, .25, 1.4), MINT, bx, y+.12, z1+2.1, f);
+      add(box(3.4, 1.0, .08), '#9aa3ab', bx, y+.75, z1+2.76, f, {metalness:.5});
+      for (const sx of [-1, 1]) add(box(.08, 1.0, 1.4), '#9aa3ab', bx+sx*1.66, y+.75, z1+2.1, f);
     }
   }
   // หลังคา
