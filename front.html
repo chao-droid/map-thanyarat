@@ -1224,7 +1224,7 @@ TOILETS.forEach(r => {
 
 // สระน้ำ + แท่นเสาธง (หน้าอาคาร 2 ปลายโดมด้านตะวันออก)
 (function(){
-  const X0 = px(934.2), X1 = px(1001), Z0 = pz(161), Z1 = pz(296);
+  const X0 = px(934.2), X1 = px(1001), Z0 = pz(172.1), Z1 = pz(296);
   const cx = (X0+X1)/2, cz = (Z0+Z1)/2, W = X1-X0, D = Z1-Z0;
   const sm = (c, o={}) => new THREE.MeshStandardMaterial({color:c, roughness:.85, ...o});
   const put = (geo, material, x, y, z, shadow=true) => { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; scene.add(m); return m; };
