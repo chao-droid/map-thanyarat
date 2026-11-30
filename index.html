@@ -1372,10 +1372,18 @@ TOILETS.forEach(r => {
   put(new THREE.BoxGeometry(SW, 1.1, 1.6), sm(LG), scx, .55, ZF);
   put(new THREE.BoxGeometry(SW, .5, 1.75), sm(DG), scx, .25, ZF);
   // แผ่นครีมทรงเฉียงสองข้าง
-  for (const [dx, h, w] of [[-SW/2+1.2, 5.4, 2], [-SW/2+3.1, 6.6, 1.6], [SW/2-3.4, 6.2, 1.8], [SW/2-1.4, 5, 1.6]])
-    put(ext([[-w/2,0],[w/2,0],[w/2*.6,h],[-w/2,h*.86]], .8), sm(CREAM), scx+dx, 1.1, ZF-.1);
+  // ผนังครีมฉากหลัง : ช่วงกลางหลังป้าย + เสาเฉียงสูงสองข้าง + ครีบเฉียงด้านนอก (ตามภาพถ่าย)
+  const CR = sm(CREAM), cy = 1.1, cz2 = ZF - .2;
+  put(new THREE.BoxGeometry(10.4, 3.2, .7), CR, scx, cy + 1.6, cz2);
+  for (const sgn of [-1, 1]){
+    const P = (pts) => pts.map(([x, y]) => [sgn*x, y]);
+    const sh = (pts) => sgn > 0 ? pts : pts.slice().reverse();
+    put(ext(sh(P([[5.2,0],[7.2,0],[7.2,6.9],[5.2,6.2]])), .9), CR, scx, cy, cz2);        // เสาเฉียงสูงข้างหนังสือ
+    put(ext(sh(P([[7.2,0],[9.0,0],[9.0,5.4],[7.2,5.9]])), .8), CR, scx, cy, cz2 - .1);   // แผ่นขั้นที่สอง
+    put(ext(sh(P([[9.0,0],[10.6,0],[9.0,3.6]])), .7), CR, scx, cy, cz2 - .15);           // ครีบเฉียงล่างด้านนอก
+  }
   // แผ่นหินแกรนิตรูปหนังสือเปิด + ตัวอักษรทอง
-  const bw = 9, bh = 3.6, bx = scx - 1.5;
+  const bw = 9.6, bh = 3.6, bx = scx;
   const book = new THREE.Shape(); book.moveTo(-bw/2, .5); book.lineTo(-bw/2+.4, bh); book.quadraticCurveTo(-bw/4, bh+.35, 0, bh-.05); book.quadraticCurveTo(bw/4, bh+.35, bw/2-.4, bh);
   book.lineTo(bw/2, .5); book.quadraticCurveTo(bw/4, 1.3, 0, .2); book.quadraticCurveTo(-bw/4, 1.3, -bw/2, .5);
   const bg = new THREE.ExtrudeGeometry(book, {depth:.35, bevelEnabled:false}); bg.translate(0, 0, -.175);
@@ -1395,10 +1403,10 @@ TOILETS.forEach(r => {
   // ป้ายคำขวัญสีดำ 2 ข้าง + เสาฟ้า + บันไดหน้าป้าย (ตามภาพ)
   const plaque = (txt1, txt2) => canvasTex(512, 300, (g, w, h) => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#d9b860';
     g.font = '700 50px Sarabun, sans-serif'; g.fillText(txt1, w/2, h*.38); g.fillText(txt2, w/2, h*.66); });
-  for (const [dx, t1, t2] of [[-SW/2+2.2, 'ปัญญาเป็นเครื่องเพิ่มพูน', 'เกียรติคุณและชื่อเสียง'], [SW/2-2.2, 'ปญฺญา กิตฺติสิ', 'โลกวฑฺฒนี']]){
+  for (const [dx, t1, t2] of [[-12.6, 'ปัญญาเป็นเครื่องเพิ่มพูน', 'เกียรติคุณและชื่อเสียง'], [12.6, 'ปญฺญา กิตฺติสิ', 'โลกวฑฺฒนี']]){
     put(new THREE.BoxGeometry(4, 2.4, .35), sm('#15181c', {roughness:.25, metalness:.3}), scx+dx, 2.3, ZF+.35);
     put(new THREE.PlaneGeometry(3.7, 2.15), new THREE.MeshBasicMaterial({map:plaque(t1, t2), transparent:true}), scx+dx, 2.3, ZF+.54);
-    put(ext([[-.8,0],[.8,0],[.8,5.2],[0,6.2],[-.8,5.2]], .9), sm('#a9dde4'), scx+dx + (dx < 0 ? -2.6 : 2.6), 0, ZF+.1);
+    put(ext([[-.9,0],[.9,0],[.9,4.6],[0,5.8],[-.9,4.6]], .9), sm('#a9dde4'), scx+dx + (dx < 0 ? -3 : 3), 0, ZF+.1);
   }
   for (let k = 0; k < 3; k++) put(new THREE.BoxGeometry(SW - 2 - k*2.4, .25, 1.2), sm('#dfe4e6'), scx, 1.22 + k*.25, ZF + 1.4 - k*.35);
   // ศาลพระภูมิสีทอง (หลังรั้ว ข้างประตู)
