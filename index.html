@@ -581,7 +581,7 @@ function buildB6(def, all){
   {
     // หัวอาคารทิศใต้ : ผนังเรียบต่อขึ้นไปอีก 1 ชั้นเหนือหลังคา หลังคาแบน (ตามภาพถ่าย)
     const sd = cd, sz = z1 - sd/2 + 1.4, y = Y0 + n*fh, hh = 4.8;
-    add(floorBox(cw, hh, sd), WHITE, ccx, y+hh/2, sz, n+1, {map:TEX6});
+    add(floorBox(cw, hh, sd), WHITE, ccx, y+hh/2, sz, n+1, {map:TEXC});
     add(box(cw+.6, .5, sd+.6), MINT, ccx, y+hh+.25, sz, n+1);                       // ขอบหลังคาแบน
     add(box(cw+.4, .35, sd+.4), MINT, ccx, y+.17, sz, n+1);                          // คิ้วชั้น
     for (const sx of [-1,1]) add(box(.9, y+hh-.1, .9), MINT, ccx+sx*(cw/2+.15), (y+hh)/2, z1+1.6, n+1);   // เสามุมสีมิ้นต์เต็มความสูง
