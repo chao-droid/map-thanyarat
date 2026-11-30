@@ -24,6 +24,22 @@ html,body{margin:0;height:100%;font-family:'Sarabun',system-ui,sans-serif;color:
 .lbl.flag{font-size:11px;font-weight:600;border-width:1px;cursor:default}
 .lbl.dim{opacity:.25}
 .lbl.reg{display:none}
+.lbl.qk{background:#b45309;color:#fff;border-color:#7c2d12;font-size:13px}
+.lbl.qx{background:#111827;color:#fff;border-color:#ef4444;font-size:13px}
+.lbl.qap{background:#2563eb;color:#fff;border-color:#1e3a8a;font-size:13px;cursor:pointer}
+.lbl.qap.w{background:#c2410c;border-color:#7c2d12}
+.qbox{border:1px solid #fcd34d;background:#fffbeb;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.qbox b{color:#b45309;font-size:16px}
+.qbox small{display:block;color:var(--muted);margin-top:6px}
+.qbox .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qbox .row button{font:inherit;font-size:13px;font-weight:700;border:1px solid #fcd34d;background:#fff;border-radius:8px;padding:4px 8px;cursor:pointer}
+.qbox .row button.on{background:#d97706;color:#fff;border-color:#d97706}
+.qbox .go{width:100%;margin-top:8px;font:inherit;font-weight:800;border:0;border-radius:10px;padding:9px;cursor:pointer;background:#d97706;color:#fff}
+.qbox .go.stop{background:#334155}
+.qbox ol{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.55}
+#alarm.qk{background:#b45309}
+body.quake .lbl.ap{display:none!important}
+#alarm.qk.done{background:#15803d}
 .lbl.ap{background:#16a34a;color:#fff;border-color:#0b5e2a;font-size:13px;cursor:pointer}
 .firebox{border:1px solid #fed7aa;background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .firebox b{color:#c2410c;font-size:16px}
@@ -1524,27 +1540,45 @@ TOILETS.forEach(r => {
   for (const xx0 of [835, 960]) for (let z = PY0+8; z < PY1-4; z += 14) { const xx = px(xx0); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 0), leafMs[1]); l.position.set(xx, 3, pz(z)); l.castShadow = true; scene.add(l);
     const t = new THREE.Mesh(new THREE.CylinderGeometry(.25, .3, 2, 6), trunkM); t.position.set(xx, 1, pz(z)); scene.add(t); }
 
-  // สนามฟุตบอล (กลางระหว่างลานจอดรถ)
+  // สนามฟุตซอล (กลางระหว่างลานจอดรถ) : พื้นลายชมพู-ขาว รั้วเหล็กเขียวสูง สกอร์บอร์ด อัฒจันทร์
   { const fx0 = px(842), fx1 = px(953), fz0 = pz(PY0+6), fz1 = pz(PY1-6), fw = fx1-fx0, fd = fz1-fz0, fcx = (fx0+fx1)/2, fcz = (fz0+fz1)/2;
     const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512*fd/fw); const g = c.getContext('2d'); const H = c.height;
-    for (let i = 0; i < 10; i++){ g.fillStyle = i%2 ? '#5fa252' : '#6bb15c'; g.fillRect(0, i*H/10, 512, H/10+1); }
-    g.strokeStyle = '#fff'; g.lineWidth = 4; const m = 18;
+    g.fillStyle = '#e4e2dc'; g.fillRect(0,0,512,H);
+    for (let i = 0; i < 9; i++){ g.fillStyle = i%2 ? '#dccdc4' : '#e6dcd2'; g.fillRect(0, 30 + i*(H-60)/9, 512, (H-60)/9+1); }
+    g.strokeStyle = '#ffffff'; g.lineWidth = 3; const m = 30;
     g.strokeRect(m, m, 512-2*m, H-2*m); g.beginPath(); g.moveTo(m, H/2); g.lineTo(512-m, H/2); g.stroke();
-    g.beginPath(); g.arc(256, H/2, 46, 0, 7); g.stroke();
-    for (const y of [m, H-m]){ const d = y === m ? 1 : -1; g.strokeRect(256-110, Math.min(y, y+d*80), 220, 80); g.strokeRect(256-50, Math.min(y, y+d*30), 100, 30); }
+    g.beginPath(); g.arc(256, H/2, 34, 0, 7); g.stroke();
+    for (const [y, d] of [[m, 1], [H-m, -1]]){ g.beginPath(); g.arc(256, y, 70, d > 0 ? 0 : Math.PI, d > 0 ? Math.PI : 2*Math.PI); g.stroke(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), new THREE.MeshStandardMaterial({map:t, roughness:1}));
-    f.rotation.x = -Math.PI/2; f.position.set(fcx, .13, fcz); f.receiveShadow = true; scene.add(f);
-    const pm = sm('#ffffff');
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), new THREE.MeshStandardMaterial({map:t, roughness:.9}));
+    f.rotation.x = -Math.PI/2; f.position.set(fcx, .14, fcz); f.receiveShadow = true; scene.add(f);
+    const wm = sm('#ffffff');
     for (const [zz, d] of [[fz0 + fd*m/H, 1], [fz1 - fd*m/H, -1]]){
-      for (const sx of [-1, 1]) put(new THREE.BoxGeometry(.15, 2.4, .15), pm, fcx + sx*3.6, 1.3, zz - d*.6, true);
-      put(new THREE.BoxGeometry(7.4, .15, .15), pm, fcx, 2.5, zz - d*.6, true);
+      for (const sx of [-1.5, 1.5]) put(new THREE.BoxGeometry(.12, 2, .12), wm, fcx + sx, 1.1, zz - d*.5, true);
+      put(new THREE.BoxGeometry(3.1, .12, .12), wm, fcx, 2.1, zz - d*.5, true);
+      put(new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({color:'#ffffff', transparent:true, opacity:.25, side:THREE.DoubleSide}), fcx, 1.1, zz - d*1.4);
     }
-    // รั้วตาข่ายรอบสนาม
-    const net = new THREE.MeshStandardMaterial({color:'#9aa3ab', transparent:true, opacity:.35, side:THREE.DoubleSide});
-    for (const zz of [fz0-1, fz1+1]) put(new THREE.PlaneGeometry(fw+2, 3), net, fcx, 1.6, zz);
-    for (const xx of [fx0-1, fx1+1]){ const n = put(new THREE.PlaneGeometry(fd+2, 3), net, xx, 1.6, fcz); n.rotation.y = Math.PI/2; }
-    label('สนามฟุตบอล', 'flag', new THREE.Vector3(fcx, 4, fcz)); }
+    // รั้วเหล็กเขียวสูง + ตาข่าย
+    const GRN = sm('#1f7a3a', {metalness:.3, roughness:.5}), FH = 6;
+    const net = new THREE.MeshStandardMaterial({color:'#7d8a86', transparent:true, opacity:.28, side:THREE.DoubleSide});
+    const wall = (x0, z0, x1, z1) => {
+      const L = Math.hypot(x1-x0, z1-z0), ang = Math.atan2(x1-x0, z1-z0), cx = (x0+x1)/2, cz = (z0+z1)/2;
+      const n = put(new THREE.PlaneGeometry(L, FH), net, cx, FH/2+.1, cz); n.rotation.y = ang + Math.PI/2;
+      for (const y of [.3, FH/2, FH]) { const r = put(new THREE.BoxGeometry(.12, .12, L), GRN, cx, y, cz, true); r.rotation.y = ang; }
+      const k = Math.max(2, Math.round(L/3.2));
+      for (let i = 0; i <= k; i++){ const u = i/k; put(new THREE.BoxGeometry(.18, FH, .18), GRN, x0 + (x1-x0)*u, FH/2, z0 + (z1-z0)*u, true); }
+    };
+    wall(fx0-1, fz0-1, fx1+1, fz0-1); wall(fx0-1, fz1+1, fx1+1, fz1+1); wall(fx0-1, fz0-1, fx0-1, fz1+1); wall(fx1+1, fz0-1, fx1+1, fz1+1);
+    // สกอร์บอร์ด "32"
+    put(new THREE.BoxGeometry(.25, 3, .25), sm('#1e293b'), fx0 + 4, 1.5, fcz - fd*.18, true);
+    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 160; const sg = sc.getContext('2d');
+    sg.fillStyle = '#2b2f35'; sg.fillRect(0,0,256,160); sg.fillStyle = '#ef4444'; sg.font = '900 120px Arial'; sg.textAlign = 'center'; sg.textBaseline = 'middle'; sg.fillText('3 2', 128, 84);
+    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
+    const sb = put(new THREE.BoxGeometry(2.2, 1.4, .4), [sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), new THREE.MeshBasicMaterial({map:st}), new THREE.MeshBasicMaterial({map:st})], fx0 + 4, 3.6, fcz - fd*.18, true);
+    sb.rotation.y = Math.PI/2;
+    // อัฒจันทร์ฝั่งตะวันออก
+    for (let k = 0; k < 4; k++) put(new THREE.BoxGeometry(1, .35, fd*.45), sm('#d4d8dc'), fx1 - 1.2 - k*1, .3 + k*.35, fcz + fd*.15, true);
+    label('สนามฟุตซอล · เปิดบริการ 17:00–22:00 น.', 'flag', new THREE.Vector3(fcx, 7.5, fcz)); }
   // ถนนรอบบล็อก (ด้านข้างตะวันตก/ตะวันออก เชื่อมถนนหน้าโรงเรียนกับถนน 305 เป็นสี่เหลี่ยม)
   for (const [a, b] of [[680, 696], [1129, 1145]]){
     put(new THREE.BoxGeometry(px(b)-px(a), .12, pz(748)-pz(597)), sm('#4b5563'), (px(a)+px(b))/2, .1, (pz(597)+pz(748))/2);
@@ -2020,7 +2054,10 @@ panel.addEventListener('click', e => {
   if (t.dataset.tab){ tab = t.dataset.tab; if (tab === 'em') emShow(null); else { emSel = null; showRoutes(null, true); sel = {b:null,f:null,room:null}; applyState(); renderPanel(); } return; }
   if (t.dataset.fb){ FIRE.b = t.dataset.fb; FIRE.f = Math.min(FIRE.f, B[FIRE.b].def.floors); if (FIRE.on) startFire(); else { emShow(FIRE.b); } return; }
   if (t.dataset.ff){ FIRE.f = +t.dataset.ff; if (FIRE.on) startFire(); else renderPanel(); return; }
-  if (t.dataset.fgo){ startFire(); return; }
+  if (t.dataset.fgo){ if (QK.on) stopQuake(true); startFire(); return; }
+  if (t.dataset.qgo){ if (FIRE.on) stopFire(); startQuake(); return; }
+  if (t.dataset.qstop){ stopQuake(); return; }
+  if (t.dataset.qopt){ QK[t.dataset.qopt] = !QK[t.dataset.qopt]; if (QK.on) startQuake(); else renderPanel(); return; }
   if (t.dataset.fstop){ stopFire(); return; }
   if (t.dataset.room){ const [b, f, id] = t.dataset.room.split('|'); focusRoom(b, +f, id); panel.scrollTop = 0; return; }
   if (t.dataset.clearroom){ emShow(roomFocus ? roomFocus.bid : null); return; }
@@ -2138,7 +2175,7 @@ function emShow(id, fly=true){
   stopSpin();
 }
 function emHTML(){
-  let h = `<div class="rsearch"><input id="rq" type="search" placeholder="🔍 ค้นหาห้อง เช่น 334, 631, ม.5/6, การเงิน" autocomplete="off"><div id="rres"></div></div>` + roomFocusHTML() + fireHTML() + `<div class="rule"><b>หลักการอพยพ</b>แบ่งครึ่งแยกกันหนีเป็น 2 ทาง โดยลงบันได 2 ฝั่ง แล้วเดินตามเส้นสีแดงไปยังจุดรวมพล</div>`;
+  let h = `<div class="rsearch"><input id="rq" type="search" placeholder="🔍 ค้นหาห้อง เช่น 334, 631, ม.5/6, การเงิน" autocomplete="off"><div id="rres"></div></div>` + roomFocusHTML() + fireHTML() + quakeHTML() + `<div class="rule"><b>หลักการอพยพ</b>แบ่งครึ่งแยกกันหนีเป็น 2 ทาง โดยลงบันได 2 ฝั่ง แล้วเดินตามเส้นสีแดงไปยังจุดรวมพล</div>`;
   h += `<button class="evall" data-em="">แสดงเส้นทางหนีไฟทุกอาคาร</button>`;
   for (const id of Object.keys(EVAC)){
     const e = EVAC[id], ap = APS[e.ap];
@@ -2365,6 +2402,214 @@ function fireHTML(){
   requestAnimationFrame(simLoop);
 })(performance.now());
 
+/* ================= จำลองเหตุแผ่นดินไหว ================= */
+// ลำดับเหตุการณ์ (วินาทีจำลอง): 0–20 พื้นสั่น → หมอบ ป้อง เกาะ · 20–28 หยุดสั่น ตรวจสอบ ตัดไฟ เปิดประตู · 28+ อพยพลงบันได ไปสนามฟุตซอล
+const SHAKE = new THREE.Vector3();
+const QK = {on:false, after:true, block:true, t0:0, last:0, blocked:null};
+const Q_SHAKE = 20, Q_CHECK = 8, Q_EV = Q_SHAKE + Q_CHECK, Q_AS0 = Q_EV + 14, Q_AS1 = Q_AS0 + 6;
+// สนามฟุตซอลหน้าโรงเรียน : ม.ต้น ฝั่งตะวันออก · ม.ปลาย ฝั่งตะวันตก
+const QAP = {
+  lo:{n:'ม.ต้น', d:'รวมพลฝั่งตะวันออก', x:925, y:640, gate:[930,603], cls:''},
+  hi:{n:'ม.ปลาย', d:'รวมพลฝั่งตะวันตก', x:870, y:640, gate:[865,603], cls:'w'},
+};
+const qG = new THREE.Group(); qG.visible = false; scene.add(qG);
+const qLabels = [];
+const qLabel = (txt, cls, pos, fn) => { const o = label(txt, cls, pos, fn); o.visible = false; qLabels.push(o); return o; };
+for (const k in QAP){
+  const a = QAP[k], col = k === 'lo' ? '#2563eb' : '#ea580c';
+  const ring = new THREE.Mesh(new THREE.RingGeometry(6.5, 7.6, 48), new THREE.MeshBasicMaterial({color:col, side:THREE.DoubleSide, transparent:true, opacity:.9, depthTest:false}));
+  ring.rotation.x = -Math.PI/2; ring.position.copy(V3(a.x, a.y, .35)); ring.renderOrder = 12; qG.add(ring); a.ring = ring;
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(6.5, 48), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:.18, side:THREE.DoubleSide, depthTest:false}));
+  disc.rotation.x = -Math.PI/2; disc.position.copy(V3(a.x, a.y, .3)); disc.renderOrder = 11; qG.add(disc);
+  qLabel(`${a.n} · ${a.d}`, 'qap ' + a.cls, new THREE.Vector3(px(a.x) + (k === 'lo' ? 14 : -14), 9, pz(a.y) - 8), () => flyTo(new THREE.Vector3(px(895), 0, pz(650)), 90, .8));
+}
+// เขตอันตรายรอบอาคาร (กระจก ป้าย กระเบื้อง ร่วงหล่น) : กว้างตามความสูงอาคาร
+const hazM = new THREE.MeshBasicMaterial({color:'#ef4444', transparent:true, opacity:.32, depthWrite:false, side:THREE.DoubleSide});
+for (const d of DEFS){
+  const b = B[d.id]; if (!b) continue;
+  const hw = Math.max(2.5, Math.min(7, b.top*.28));
+  for (const r of d.parts){
+    const x0 = px(r[0]), x1 = px(r[2]), z0 = pz(r[1]), z1 = pz(r[3]);
+    for (const [cx, cz, w, dd] of [[(x0+x1)/2, z0 - hw/2, x1-x0 + 2*hw, hw], [(x0+x1)/2, z1 + hw/2, x1-x0 + 2*hw, hw], [x0 - hw/2, (z0+z1)/2, hw, z1-z0], [x1 + hw/2, (z0+z1)/2, hw, z1-z0]]){
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, dd), hazM); m.rotation.x = -Math.PI/2; m.position.set(cx, .19, cz); m.renderOrder = 5; qG.add(m);
+    }
+  }
+}
+// เส้นทางแผ่นดินไหว : ลงบันไดเดิม → ประตูโรงเรียน → ข้ามถนนหน้าโรงเรียน → สนามฟุตซอล (แยก ม.ต้น / ม.ปลาย)
+const TO_GATE = {A:[[975,548],[972,548]], B:[[1108,308],[1108,374],[975,378],[975,548],[972,548]], C:[]};
+function qPts(id, i, grp){
+  const r = EVAC[id].r, main = r[0];
+  let full = r[i].slice();
+  if (i > 0){ const last = full[full.length-1], k = main.findIndex(q => q[0] === last[0] && q[1] === last[1]);
+    full = k >= 0 ? full.concat(main.slice(k+1)) : full.concat([[APS[EVAC[id].ap].x, APS[EVAC[id].ap].y]]); }
+  const ap = EVAC[id].ap; if (ap !== 'C' && full.length){ const L = full[full.length-1], A = APS[ap]; if (L[0] !== A.x || L[1] !== A.y) full.push([A.x, A.y]); }
+  full = full.concat(TO_GATE[ap], [[972,575],[952,594], QAP[grp].gate]);
+  return full.filter((q, j) => !j || q[0] !== full[j-1][0] || q[1] !== full[j-1][1]);
+}
+const qCurve = pts => { const cp = new THREE.CurvePath(); for (let j = 1; j < pts.length; j++) cp.add(new THREE.LineCurve3(V3(...pts[j-1], .2), V3(...pts[j], .2))); return cp; };
+const QPATH = {}, qRouteG = new THREE.Group(); qG.add(qRouteG);
+const QLINE = {lo:new THREE.MeshBasicMaterial({color:'#2563eb', depthTest:false, transparent:true, opacity:.85}), hi:new THREE.MeshBasicMaterial({color:'#ea580c', depthTest:false, transparent:true, opacity:.85})};
+for (const id in EVAC){
+  QPATH[id] = {};
+  for (const grp of ['lo', 'hi']) QPATH[id][grp] = EVAC[id].r.map((_, i) => { const pts = qPts(id, i, grp); return {pts, cp:qCurve(pts)}; });
+}
+function drawQRoutes(){
+  qRouteG.clear();
+  for (const id in QPATH) for (const grp of ['lo', 'hi']) QPATH[id][grp].forEach(({pts}, i) => {
+    if (QK.blocked && QK.blocked.id === id && QK.blocked.i === i) return;
+    for (let j = 1; j < pts.length; j++){
+      const a = V3(...pts[j-1], .6 + (grp === 'hi' ? .02 : 0)), b = V3(...pts[j], .6), len = a.distanceTo(b); if (len < .01) continue;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(.55, .1, len + .55), QLINE[grp]);
+      m.position.copy(a).add(b).multiplyScalar(.5); m.position.x += grp === 'hi' ? -.45 : .45; m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); m.renderOrder = 10; qRouteG.add(m);
+    }
+  });
+}
+// ป้ายบนอาคาร + จุดบันได
+const qBldLbl = {}, qStairs = [];
+for (const id in EVAC){
+  const b = B[id], r0 = b.def.labelAt || b.def.parts[0];
+  qBldLbl[id] = qLabel('🙇 หมอบ · ป้อง · เกาะ', 'qk', new THREE.Vector3(px((r0[0]+r0[2])/2), b.top + 9, pz((r0[1]+r0[3])/2)));
+  EVAC[id].r.forEach((pts, i) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, .5, 24), new THREE.MeshBasicMaterial({color:'#dc2626', depthTest:false, transparent:true}));
+    m.position.copy(V3(...pts[0], .7)); m.renderOrder = 12; qG.add(m); qStairs.push({m, id, i});
+  });
+}
+const qBlockLbl = qLabel('⛔ บันไดปิด (เศษวัสดุขวาง) → ใช้บันไดอีกฝั่ง', 'qx', new THREE.Vector3());
+const qX = new THREE.Group(); qG.add(qX);
+for (const s of [1, -1]){ const bar = new THREE.Mesh(new THREE.BoxGeometry(5, .5, .9), new THREE.MeshBasicMaterial({color:'#111827', depthTest:false})); bar.rotation.y = s*Math.PI/4; bar.renderOrder = 13; qX.add(bar); }
+// อาคารโยกตามความสูง (ขยายให้เห็นชัด) : อาคารสูงโยกช้าแต่กว้าง อาคารเตี้ยโยกเร็วแต่น้อย
+const SWAY = [];
+for (const d of DEFS){
+  const b = B[d.id]; if (!b) continue;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const r of d.parts){ x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[2]); y0 = Math.min(y0, r[1]); y1 = Math.max(y1, r[3]); }
+  const fl = d.floors || 1, H = Math.max(4, b.top);
+  SWAY.push({b, pivot:new THREE.Vector3(px((x0+x1)/2), 0, pz((y0+y1)/2)), base:null,
+    ang:(.12 + .13*fl)/H, f:Math.min(2.2, 2.4/Math.max(1, fl*.5)), ph:Math.random()*6, axis:new THREE.Vector3(Math.random()*.4 - .2, 0, 1).normalize()});
+}
+const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
+function swayAll(A, t){
+  for (const s of SWAY){
+    if (!s.base) s.base = s.b.all.map(m => ({m, p:m.position.clone(), q:m.quaternion.clone()}));
+    _q.setFromAxisAngle(s.axis, A*s.ang*Math.sin(t*2*Math.PI*s.f + s.ph));
+    for (const o of s.base){ _v.copy(o.p).sub(s.pivot).applyQuaternion(_q).add(s.pivot); o.m.position.copy(_v); o.m.quaternion.copy(_q).multiply(o.q); }
+  }
+}
+function swayReset(){ for (const s of SWAY) if (s.base) for (const o of s.base){ o.m.position.copy(o.p); o.m.quaternion.copy(o.q); } }
+// เศษวัสดุร่วงในเขตอันตราย
+const debris = [], debM = ['#9ca3af','#b45309','#e5e7eb','#64748b'].map(c => new THREE.MeshStandardMaterial({color:c}));
+function dropDebris(){
+  const ids = Object.keys(EVAC), id = ids[Math.floor(Math.random()*ids.length)], b = B[id], r = b.def.parts[Math.floor(Math.random()*b.def.parts.length)];
+  const side = Math.floor(Math.random()*4), u = Math.random();
+  const x = side < 2 ? px(r[0] + (r[2]-r[0])*u) : px(side === 2 ? r[0] : r[2]) + (side === 2 ? -1 : 1)*.8;
+  const z = side >= 2 ? pz(r[1] + (r[3]-r[1])*u) : pz(side === 0 ? r[1] : r[3]) + (side === 0 ? -1 : 1)*.8;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(.3 + Math.random()*.7, .15 + Math.random()*.3, .3 + Math.random()*.6), debM[debris.length % 4]);
+  m.position.set(x, Math.random()*b.top*.9 + 2, z); m.castShadow = true; qG.add(m);
+  debris.push({m, v:0, vx:(side === 2 ? -1 : side === 3 ? 1 : 0)*(1 + Math.random()*2), vz:(side === 0 ? -1 : side === 1 ? 1 : 0)*(1 + Math.random()*2), rest:false});
+}
+// คน : แต่ละอาคารแบ่งครึ่ง ม.ต้น / ม.ปลาย · ทุกชั้นเดินลงบันได (อาคาร 5 ชั้น 4–9 ใช้เวลาลงนานกว่า)
+const qPeople = [], qCap = {lo:new THREE.MeshStandardMaterial({color:'#2563eb'}), hi:new THREE.MeshStandardMaterial({color:'#ea580c'})};
+const qSlot = {lo:0, hi:0};
+function qSpot(grp){
+  const a = QAP[grp], k = qSlot[grp]++, cols = 9, c = k % cols, r = Math.floor(k / cols);
+  return new THREE.Vector3(px(a.x) + (c - (cols-1)/2)*1.7, .2, pz(a.y) - 7 + r*1.8);
+}
+function clearQuake(){
+  for (const p of qPeople) scene.remove(p.m); qPeople.length = 0;
+  for (const d of debris) qG.remove(d.m); debris.length = 0;
+  swayReset(); SHAKE.set(0, 0, 0); qSlot.lo = qSlot.hi = 0;
+}
+function startQuake(){
+  clearQuake();
+  const ids = Object.keys(EVAC);
+  QK.blocked = null;
+  if (QK.block){ const cand = ids.filter(i => EVAC[i].r.length > 1); const id = cand[Math.floor(Math.random()*cand.length)]; QK.blocked = {id, i:Math.floor(Math.random()*2)}; }
+  drawQRoutes();
+  if (QK.blocked){ const p = EVAC[QK.blocked.id].r[QK.blocked.i][0]; qX.position.copy(V3(p[0], p[1], 1)); qBlockLbl.position.copy(V3(p[0], p[1], 7)); }
+  for (const id of ids){
+    const d = B[id].def, nf = d.floors || 1, N = 3*nf + 6, nr = EVAC[id].r.length, q = new Array(nr).fill(0);
+    for (let i = 0; i < N; i++){
+      const grp = i % 2 ? 'hi' : 'lo';
+      let ri = Math.floor(i/2) % nr; if (QK.blocked && QK.blocked.id === id && ri === QK.blocked.i) ri = 1 - ri;
+      const f = nf - (i % nf), path = QPATH[id][grp][ri].cp, g = new THREE.Group();
+      const body = new THREE.Mesh(personGeo, shirt[i % shirt.length]); body.position.y = 1.2;
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(.6, .7, .45), trouser); leg.position.y = .45;
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(.38, 10, 8), qCap[grp]); cap.position.y = 2.05;
+      g.add(body, leg, cap); g.scale.setScalar(1.8); g.visible = false; scene.add(g);
+      qPeople.push({m:g, grp, path, len:path.getLength(), side:(Math.random()-.5)*1.2, f, id,
+        delay:(f - 1)*1.6 + q[ri]++*.45 + Math.random()*.3, w:0, end:null, done:false});
+    }
+  }
+  QK.on = true; QK.t0 = QK.last = performance.now(); document.body.classList.add('quake'); for (const k in APS) APS[k].g.visible = false;
+  qG.visible = true; for (const o of qLabels) o.visible = true; qBlockLbl.visible = !!QK.blocked; qX.visible = !!QK.blocked;
+  emSel = null; showRoutes(null, true); sel = {b:null, f:null, room:null}; applyState();
+  flyTo(new THREE.Vector3(px(915), 0, pz(430)), 360*aspectK(), .8, -.3);
+  renderPanel();
+}
+function stopQuake(silent){
+  QK.on = false; clearQuake(); document.body.classList.remove('quake'); for (const k in APS) APS[k].g.visible = true; qG.visible = false; for (const o of qLabels) o.visible = false;
+  const al = document.getElementById('alarm'); al.style.display = 'none'; al.classList.remove('qk'); document.getElementById('flash').style.opacity = 0;
+  if (!silent){ showRoutes(null); renderPanel(); }
+}
+function quakeHTML(){
+  let h = `<div class="qbox"><b>🌏 จำลองเหตุแผ่นดินไหว (ทั้งโรงเรียน)</b><small>ขณะพื้นสั่น <b style="font-size:13px">ห้ามวิ่ง ห้ามใช้บันได</b> ให้หมอบ ป้อง เกาะ · หยุดสั่นแล้วจึงอพยพลงบันไดทุกชั้น ไปรวมพลที่สนามฟุตซอลหน้าโรงเรียน</small>
+  <ol><li>พื้นสั่น ${Q_SHAKE} วิ : หมอบ ป้อง เกาะ ใต้โต๊ะ ห่างหน้าต่าง</li><li>หยุดสั่น ${Q_CHECK} วิ : ครูตรวจผู้บาดเจ็บ ตัดไฟ เปิดประตู</li><li>อพยพลงบันได (อาคาร 5 ชั้น 4–9 เดินลงทุกชั้น) ไม่ใช้ลิฟต์ ไม่เดินชิดอาคาร (แถบแดง)</li><li>ข้ามถนนหน้าโรงเรียนเป็นแถว → <span style="color:#2563eb;font-weight:700">ม.ต้น ฝั่งตะวันออก</span> · <span style="color:#ea580c;font-weight:700">ม.ปลาย ฝั่งตะวันตก</span></li></ol>`;
+  h += `<div class="row"><button data-qopt="after" class="${QK.after ? 'on' : ''}">${QK.after ? '✔' : '○'} อาฟเตอร์ช็อกระหว่างอพยพ</button><button data-qopt="block" class="${QK.block ? 'on' : ''}">${QK.block ? '✔' : '○'} สุ่มบันไดปิด 1 จุด</button></div>`;
+  h += QK.on ? `<button class="go stop" data-qstop="1">■ หยุดการจำลองแผ่นดินไหว</button>` : `<button class="go" data-qgo="1">▶ เริ่มจำลองแผ่นดินไหว</button>`;
+  return h + `</div>`;
+}
+(function quakeLoop(now){
+  if (QK.on){
+    const el = (now - QK.t0)/1000, dt = Math.min(.25, (now - QK.last)/1000); QK.last = now;
+    const t = now/1000;
+    let A = 0;
+    if (el < Q_SHAKE) A = Math.min(1, el/2.5)*Math.min(1, (Q_SHAKE - el)/6);
+    const inAS = QK.after && el >= Q_AS0 && el < Q_AS1;
+    if (inAS) A = .6*Math.sin(Math.PI*(el - Q_AS0)/(Q_AS1 - Q_AS0));
+    if (A > .01){ swayAll(A, t); const k = A*camera.position.distanceTo(controls.target)*.006; SHAKE.set((Math.random()-.5)*k, (Math.random()-.5)*k*.6, (Math.random()-.5)*k); if (Math.random() < A*.5 && debris.length < 70) dropDebris(); }
+    else { swayReset(); SHAKE.set(0, 0, 0); }
+    for (const d of debris) if (!d.rest){ d.v += 22*dt; d.m.position.y -= d.v*dt; d.m.position.x += d.vx*dt; d.m.position.z += d.vz*dt; d.m.rotation.x += 4*dt; d.m.rotation.z += 3*dt; if (d.m.position.y <= .3){ d.m.position.y = .3; d.rest = true; } }
+    const evac = el >= Q_EV;
+    for (const s of qStairs){ const blk = QK.blocked && QK.blocked.id === s.id && QK.blocked.i === s.i; s.m.material.color.set(blk ? '#111827' : evac ? '#16a34a' : '#dc2626'); s.m.scale.setScalar(1 + .15*Math.sin(t*6)); }
+    for (const id in qBldLbl) qBldLbl[id].visible = el < Q_EV;
+    qRouteG.visible = evac;
+    for (const k in QAP){ const sc = 1 + .08*Math.sin(t*3); QAP[k].ring.scale.set(sc, sc, sc); }
+    let n = {lo:0, hi:0}, tot = {lo:0, hi:0};
+    for (const p of qPeople){
+      tot[p.grp]++;
+      if (!evac) continue;
+      if (!inAS) p.w += dt;
+      const walk = p.w - p.delay; if (walk < 0) continue;
+      p.m.visible = true;
+      const dist = walk*7;
+      if (dist < p.len){
+        const u = dist/p.len, a = p.path.getPointAt(u), b = p.path.getPointAt(Math.min(1, u + .004));
+        const dir = new THREE.Vector3().subVectors(b, a).normalize(), nrm = new THREE.Vector3(-dir.z, 0, dir.x);
+        p.m.position.copy(a).addScaledVector(nrm, p.side + (p.grp === 'hi' ? -.45 : .45));
+        p.m.position.y = inAS ? .2 : .2 + Math.abs(Math.sin(walk*9))*.15; p.m.rotation.y = Math.atan2(dir.x, dir.z);
+      } else {
+        if (!p.end) p.end = qSpot(p.grp);
+        const over = Math.min(1, (dist - p.len)/6), last = p.path.getPointAt(1);
+        p.m.position.lerpVectors(last, p.end, over); p.m.position.y = .2;
+        if (over >= 1){ n[p.grp]++; p.m.rotation.y = Math.PI; }
+      }
+      p.m.scale.set(1.8, inAS ? 1.1 : 1.8, 1.8);   // อาฟเตอร์ช็อก : หยุดเดิน ย่อตัวลง
+    }
+    const al = document.getElementById('alarm'); al.style.display = 'block'; al.classList.add('qk');
+    const all = tot.lo + tot.hi, got = n.lo + n.hi, done = evac && got >= all;
+    al.classList.toggle('done', done);
+    const cnt = `ม.ต้น ${n.lo}/${tot.lo} · ม.ปลาย ${n.hi}/${tot.hi}`;
+    const blk = QK.blocked ? ` · ⛔ อาคาร ${QK.blocked.id} ${esc(EVR[QK.blocked.id]?.names[QK.blocked.i] || 'บันได')} ปิด` : '';
+    al.innerHTML = done ? `<big>✔ อพยพครบ ${all} คน · สนามฟุตซอล</big>${cnt} · ใช้เวลาจำลอง ${Math.round(el)} วินาที`
+      : el < Q_SHAKE ? `<big>🌏 แผ่นดินไหว! หมอบ · ป้อง · เกาะ</big>ห้ามวิ่ง ห้ามใช้บันได อยู่ห่างหน้าต่าง · พื้นสั่นอีก ${Math.ceil(Q_SHAKE - el)} วินาที`
+      : el < Q_EV ? `<big>หยุดสั่นแล้ว · ตรวจสอบก่อนอพยพ</big>ครูตรวจผู้บาดเจ็บ ตัดไฟ เปิดประตู · เริ่มอพยพใน ${Math.ceil(Q_EV - el)} วินาที${blk}`
+      : inAS ? `<big>⚠ อาฟเตอร์ช็อก! หยุดเดิน ย่อตัว</big>คนบนบันไดจับราว · คนข้างนอกอยู่ห่างอาคาร · ${cnt}`
+      : `<big>🚶 อพยพลงบันไดทุกชั้น → สนามฟุตซอล</big>${cnt} · ${Math.floor(el - Q_EV)} วินาทีหลังเริ่มอพยพ${blk}`;
+    document.getElementById('flash').style.opacity = done ? 0 : A > .01 ? .4 + .6*A : 0;
+  }
+  requestAnimationFrame(quakeLoop);
+})(performance.now());
+
 /* ================= เริ่มทำงาน ================= */
 function resize(){
   const w = wrap.clientWidth, h = wrap.clientHeight;
@@ -2396,7 +2641,7 @@ renderer.setAnimationLoop(now => {
   if (pin.visible){ pin.children[0].position.y = 1.3 + Math.sin(t*4)*.4; pin.children[1].position.y = 3.2 + Math.sin(t*4)*.4; const sc = 1 + (t*1.5 % 1)*1.2; pin.userData.ring.scale.set(sc,sc,sc); pin.userData.ring.material.opacity = .7*(1-(t*1.5%1)); }
   if (regPin) regPin.position.y = regPos.y + Math.sin(t*3)*.5;
   controls.update();
-  renderer.render(scene, camera); labelR.render(scene, camera);
+  camera.position.add(SHAKE); renderer.render(scene, camera); labelR.render(scene, camera); camera.position.sub(SHAKE);
 });
 </script>
 </body>
