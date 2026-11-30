@@ -1271,7 +1271,7 @@ TOILETS.forEach(r => {
     put(new THREE.IcosahedronGeometry(3*s_, 1), leafMs[0], x, 5.2*s_, z).scale.y = .7;
   }
   // แท่นเสาธงทรงกลม (ยื่นลงในสระ ด้านหน้าปลายโดม)
-  const fx = X0 + 4.2, fz = pz(246);
+  const fx = X0 + .5 + 3.4, fz = cz;
   put(new THREE.CylinderGeometry(3.4, 3.4, 1.1, 40), sm('#8f989d'), fx, 1.0, fz);
   put(new THREE.CylinderGeometry(3.1, 3.1, .12, 40), sm('#7a5a3a'), fx, 1.6, fz, false);
   for (let k = 0; k < 4; k++) put(new THREE.CylinderGeometry(.3, .3, .6, 8), sm('#7d8589'), fx + Math.cos(k*1.57+.78)*2.2, .35, fz + Math.sin(k*1.57+.78)*2.2);
