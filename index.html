@@ -560,7 +560,7 @@ function buildB6(def, all){
     for (const x of [x0+.6, cx, x1-.6]) add(box(.75, fh, .75), MINT, x, Y0+fh/2, z, 1);
   }
   // ปล่องบันไดหัวอาคาร (ทิศเหนือ ฝั่งอาคาร 1)
-  const cw = w*.42, cd = 6, ccx = cx, ccz = z0 + cd/2 - 1.4;
+  const cw = w + .2, cd = 6, ccx = cx, ccz = z0 + cd/2 - 1.4;
   for (let f = 1; f <= n; f++){
     const y = Y0 + (f-1)*fh;
     if (f > 1) add(floorBox(cw, fh-.06, cd), WHITE, ccx, y+(fh-.06)/2, ccz, f, {map:TEXC});
