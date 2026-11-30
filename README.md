@@ -21,3 +21,5 @@
 ```
 
 (ลิงก์ด้านบนใช้ได้เมื่อเปิด GitHub Pages ของ repo นี้: Settings → Pages → Branch `main` / root)
+
+- **school.html** — เวอร์ชันทั่วไป (ไม่มีรายการแข่งขันคอมพิวเตอร์/หุ่นยนต์) : https://chao-droid.github.io/map-thanyarat/school.html
