@@ -1504,23 +1504,37 @@ TOILETS.forEach(r => {
   for (const xx0 of [835, 960]) for (let z = PY0+8; z < PY1-4; z += 14) { const xx = px(xx0); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 0), leafMs[1]); l.position.set(xx, 3, pz(z)); l.castShadow = true; scene.add(l);
     const t = new THREE.Mesh(new THREE.CylinderGeometry(.25, .3, 2, 6), trunkM); t.position.set(xx, 1, pz(z)); scene.add(t); }
 
-  // สนามฟุตซอล (กลางระหว่างลานจอดรถ) : พื้นลายชมพู-ขาว รั้วเหล็กเขียวสูง สกอร์บอร์ด อัฒจันทร์
-  { const fx0 = px(842), fx1 = px(953), fz0 = pz(PY0+6), fz1 = pz(PY1-6), fw = fx1-fx0, fd = fz1-fz0, fcx = (fx0+fx1)/2, fcz = (fz0+fz1)/2;
-    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512*fd/fw); const g = c.getContext('2d'); const H = c.height;
+  // สนามฟุตซอล (กลางระหว่างลานจอดรถ) : ประตูฝั่งตะวันออก-ตะวันตก · อัฒจันทร์หลังประตูทั้งสองฝั่ง · รั้วเหล็กเขียวสูง · สกอร์บอร์ด
+  { const fx0 = px(842), fx1 = px(953), fz0 = pz(PY0+6), fz1 = pz(PY1-6), fcx = (fx0+fx1)/2, fcz = (fz0+fz1)/2;
+    // พื้นลานทั้งบล็อก
+    put(new THREE.BoxGeometry(fx1-fx0, .08, fz1-fz0), sm('#cfcac2'), fcx, .1, fcz).receiveShadow = true;
+    // ตัวสนาม (ยาวตามแนวตะวันออก-ตะวันตก)
+    const cx0 = px(857), cx1 = px(938), cw = cx1-cx0, cd = 46*S, cz0 = fcz - cd/2, cz1 = fcz + cd/2;
+    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512*cd/cw); const g = c.getContext('2d'); const H = c.height;
     g.fillStyle = '#e4e2dc'; g.fillRect(0,0,512,H);
-    for (let i = 0; i < 9; i++){ g.fillStyle = i%2 ? '#dccdc4' : '#e6dcd2'; g.fillRect(0, 30 + i*(H-60)/9, 512, (H-60)/9+1); }
-    g.strokeStyle = '#ffffff'; g.lineWidth = 3; const m = 30;
-    g.strokeRect(m, m, 512-2*m, H-2*m); g.beginPath(); g.moveTo(m, H/2); g.lineTo(512-m, H/2); g.stroke();
-    g.beginPath(); g.arc(256, H/2, 34, 0, 7); g.stroke();
-    for (const [y, d] of [[m, 1], [H-m, -1]]){ g.beginPath(); g.arc(256, y, 70, d > 0 ? 0 : Math.PI, d > 0 ? Math.PI : 2*Math.PI); g.stroke(); }
+    for (let i = 0; i < 9; i++){ g.fillStyle = i%2 ? '#dccdc4' : '#e6dcd2'; g.fillRect(16 + i*(512-32)/9, 0, (512-32)/9+1, H); }
+    g.strokeStyle = '#ffffff'; g.lineWidth = 3; const m = 16;
+    g.strokeRect(m, m, 512-2*m, H-2*m); g.beginPath(); g.moveTo(256, m); g.lineTo(256, H-m); g.stroke();
+    g.beginPath(); g.arc(256, H/2, 30, 0, 7); g.stroke();
+    for (const [x, d] of [[m, 1], [512-m, -1]]){ g.beginPath(); g.arc(x, H/2, 62, d > 0 ? -Math.PI/2 : Math.PI/2, d > 0 ? Math.PI/2 : 3*Math.PI/2); g.stroke(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), new THREE.MeshStandardMaterial({map:t, roughness:.9}));
-    f.rotation.x = -Math.PI/2; f.position.set(fcx, .14, fcz); f.receiveShadow = true; scene.add(f);
-    const wm = sm('#ffffff');
-    for (const [zz, d] of [[fz0 + fd*m/H, 1], [fz1 - fd*m/H, -1]]){
-      for (const sx of [-1.5, 1.5]) put(new THREE.BoxGeometry(.12, 2, .12), wm, fcx + sx, 1.1, zz - d*.5, true);
-      put(new THREE.BoxGeometry(3.1, .12, .12), wm, fcx, 2.1, zz - d*.5, true);
-      put(new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({color:'#ffffff', transparent:true, opacity:.25, side:THREE.DoubleSide}), fcx, 1.1, zz - d*1.4);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(cw, cd), new THREE.MeshStandardMaterial({map:t, roughness:.9}));
+    f.rotation.x = -Math.PI/2; f.position.set((cx0+cx1)/2, .16, fcz); f.receiveShadow = true; scene.add(f);
+    // ประตูฟุตซอล ฝั่งตะวันตกและตะวันออก
+    const wm = sm('#ffffff'), gnet = new THREE.MeshStandardMaterial({color:'#ffffff', transparent:true, opacity:.25, side:THREE.DoubleSide});
+    for (const [xx, d] of [[cx0 + cw*m/512, 1], [cx1 - cw*m/512, -1]]){
+      for (const sz of [-1.5, 1.5]) put(new THREE.BoxGeometry(.12, 2, .12), wm, xx - d*.5, 1.1, fcz + sz, true);
+      put(new THREE.BoxGeometry(.12, .12, 3.1), wm, xx - d*.5, 2.1, fcz, true);
+      const n = put(new THREE.PlaneGeometry(3, 1.9), gnet, xx - d*1.4, 1.1, fcz); n.rotation.y = Math.PI/2;
+    }
+    // อัฒจันทร์หลังประตูทั้งสองฝั่ง (ขั้นบันไดหันเข้าหาสนาม)
+    const seat = sm('#d4d8dc'), seatTop = sm('#2563eb');
+    for (const [edge, d] of [[fx0, 1], [fx1, -1]]){
+      for (let k = 0; k < 4; k++){
+        const x = edge + d*(1.0 + (3-k)*.95), h = .4 + k*.4;
+        put(new THREE.BoxGeometry(.95, h, cd*.9), seat, x, h/2 + .1, fcz, true);
+        put(new THREE.BoxGeometry(.9, .06, cd*.9), seatTop, x, h + .13, fcz, true);
+      }
     }
     // รั้วเหล็กเขียวสูง + ตาข่าย
     const GRN = sm('#1f7a3a', {metalness:.3, roughness:.5}), FH = 6;
@@ -1533,15 +1547,13 @@ TOILETS.forEach(r => {
       for (let i = 0; i <= k; i++){ const u = i/k; put(new THREE.BoxGeometry(.18, FH, .18), GRN, x0 + (x1-x0)*u, FH/2, z0 + (z1-z0)*u, true); }
     };
     wall(fx0-1, fz0-1, fx1+1, fz0-1); wall(fx0-1, fz1+1, fx1+1, fz1+1); wall(fx0-1, fz0-1, fx0-1, fz1+1); wall(fx1+1, fz0-1, fx1+1, fz1+1);
-    // สกอร์บอร์ด "32"
-    put(new THREE.BoxGeometry(.25, 3, .25), sm('#1e293b'), fx0 + 4, 1.5, fcz - fd*.18, true);
+    // สกอร์บอร์ด "32" ฝั่งเหนือ หันเข้าสนาม
+    const sbz = cz0 - 2.5;
+    put(new THREE.BoxGeometry(.25, 3, .25), sm('#1e293b'), fcx, 1.5, sbz, true);
     const sc = document.createElement('canvas'); sc.width = 256; sc.height = 160; const sg = sc.getContext('2d');
     sg.fillStyle = '#2b2f35'; sg.fillRect(0,0,256,160); sg.fillStyle = '#ef4444'; sg.font = '900 120px Arial'; sg.textAlign = 'center'; sg.textBaseline = 'middle'; sg.fillText('3 2', 128, 84);
     const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
-    const sb = put(new THREE.BoxGeometry(2.2, 1.4, .4), [sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), new THREE.MeshBasicMaterial({map:st}), new THREE.MeshBasicMaterial({map:st})], fx0 + 4, 3.6, fcz - fd*.18, true);
-    sb.rotation.y = Math.PI/2;
-    // อัฒจันทร์ฝั่งตะวันออก
-    for (let k = 0; k < 4; k++) put(new THREE.BoxGeometry(1, .35, fd*.45), sm('#d4d8dc'), fx1 - 1.2 - k*1, .3 + k*.35, fcz + fd*.15, true);
+    put(new THREE.BoxGeometry(2.2, 1.4, .4), [sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), sm('#2b2f35'), new THREE.MeshBasicMaterial({map:st}), new THREE.MeshBasicMaterial({map:st})], fcx, 3.6, sbz, true);
     label('สนามฟุตซอล · เปิดบริการ 17:00–22:00 น.', 'flag', new THREE.Vector3(fcx, 7.5, fcz)); }
   // ถนนรอบบล็อก (ด้านข้างตะวันตก/ตะวันออก เชื่อมถนนหน้าโรงเรียนกับถนน 305 เป็นสี่เหลี่ยม)
   for (const [a, b] of [[680, 696], [1129, 1145]]){
